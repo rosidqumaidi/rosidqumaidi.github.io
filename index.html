@@ -423,6 +423,30 @@
             </div>
           </div>
 
+          <div class="col-lg-4 col-md-6 portfolio-item filter-web">
+            <div class="portfolio-wrap">
+              <img src="assets/img/portfolio/schoolmedia_web.png" class="img-fluid" alt="">
+              <p><b>Website Penyedia Layanan Sekolah</b></p>
+              <div class="portfolio-links">
+                <a href="#"
+                  class="open-portfolio"
+                  data-bs-toggle="modal"
+                  data-bs-target="#portfolioModal"
+                  data-title="Website Penyedia Layanan Sekolah"
+                  data-images='["assets/img/portfolio/schoolmedia_web.png","assets/img/portfolio/schoolmedia_web2.png","assets/img/portfolio/schoolmedia_web3.png"]'
+                  data-desc="A web-based dashboard designed for school administrators to manage student data, schedules, and announcements."
+                  data-tech="Laravel (back-end), Vue.js / React.js (front-end), MySQL"
+                  data-features="<ul><li>Student and teacher management</li><li>Class scheduling system</li><li>Announcements module</li><li>Responsive admin dashboard</li></ul>"
+                  data-challenges="Managing a large dataset efficiently was a key challenge. I implemented server-side pagination and optimized queries to ensure fast performance."
+                  data-result="The dashboard streamlined administrative tasks and reduced manual data entry, saving significant time for school staff."
+                  data-link="https://schoolmedia.co.id">
+                  <i class="bx bx-show"></i>
+                </a>
+                <!-- <a href="https://schoolmedia.co.id" target="_blank"><i class="bx bx-link"></i></a> -->
+              </div>
+            </div>
+          </div>
+
           <!-- Start Sertifikat -->
           <div class="col-lg-4 col-md-6 portfolio-item filter-sertifikat">
             <div class="portfolio-wrap">
@@ -472,6 +496,17 @@
               </div>
             </div>
           </div>
+          <div class="col-lg-4 col-md-6 portfolio-item filter-sertifikat">
+            <div class="portfolio-wrap">
+              <img src="assets/img/sertifikat/bpti-bali-2024.png" class="img-fluid" alt="">
+              <p>
+                <b>Tim IT pada Festival Lomba Seni dan Sastra Siswa Nasional (FLS3N) 2025</b>
+              </p>
+              <div class="portfolio-links">
+                <a href="assets/img/sertifikat/bpti-fls3n-2025.jpg" data-gallery="portfolioGallery" class="portfolio-lightbox"><i class="bx bx-show"></i></a>
+              </div>
+            </div>
+          </div>
           <!-- End Sertifikat -->
 
         </div>
@@ -479,6 +514,43 @@
       </div>
     </section>
     <!-- End Portfolio Section -->
+
+    <div class="modal fade" id="portfolioModal" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-body">
+            <div class="row">
+              <!-- Carousel kiri -->
+              <div class="col-md-6">
+                <div id="portfolioCarousel" class="carousel slide" data-bs-ride="carousel">
+                  <div class="carousel-inner" id="portfolio-carousel-inner"></div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#portfolioCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
+                </div>
+              </div>
+              <!-- Deskripsi kanan -->
+              <div class="col-md-6">
+                <h5 id="portfolio-title"></h5>
+                <p><strong>Description:</strong> <span id="portfolio-desc"></span></p>
+                <p><strong>Technologies:</strong> <span id="portfolio-tech"></span></p>
+                <p><strong>Features:</strong></p>
+                <div id="portfolio-features"></div>
+                <p><strong>Challenges & Solutions:</strong> <span id="portfolio-challenges"></span></p>
+                <p><strong>Result:</strong> <span id="portfolio-result"></span></p>
+                <a id="portfolio-link" href="#" target="_blank" class="btn btn-primary mt-2">Kunjungi Website</a>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-0">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Tutup</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- ======= Contact Section ======= -->
     <section id="contact" class="contact">
@@ -560,7 +632,34 @@
       })
 
       document.querySelector('.filter-active').click();
-    })
+    });
+
+    document.addEventListener("DOMContentLoaded", function () {
+      document.querySelectorAll(".open-portfolio").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          // isi teks
+          document.getElementById("portfolio-title").textContent = this.dataset.title;
+          document.getElementById("portfolio-desc").textContent = this.dataset.desc;
+          document.getElementById("portfolio-tech").textContent = this.dataset.tech;
+          document.getElementById("portfolio-features").innerHTML = this.dataset.features;
+          document.getElementById("portfolio-challenges").textContent = this.dataset.challenges;
+          document.getElementById("portfolio-result").textContent = this.dataset.result;
+          document.getElementById("portfolio-link").href = this.dataset.link;
+
+          // isi carousel
+          const images = JSON.parse(this.dataset.images);
+          const carouselInner = document.getElementById("portfolio-carousel-inner");
+          carouselInner.innerHTML = "";
+          images.forEach((img, index) => {
+            const activeClass = index === 0 ? "active" : "";
+            carouselInner.innerHTML += `
+              <div class="carousel-item ${activeClass}">
+                <img src="${img}" class="d-block w-100 rounded" alt="Portfolio Image ${index+1}">
+              </div>`;
+          });
+        });
+      });
+    });
 
     // Download CV
     function downloadPDF() {
